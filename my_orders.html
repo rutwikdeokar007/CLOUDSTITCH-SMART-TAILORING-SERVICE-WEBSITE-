@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My Orders</h1>
+{% if orders %}
+  {% for o in orders %}
+  <div class="order-card">
+      <div class="order-header">
+          <span>Order #{{ o.id }}</span>
+          <span>Status: {{ o.status }}</span>
+          <span>Date: {{ o.created_at.strftime("%d %b %Y") }}</span>
+      </div>
+      <ul>
+          {% for it in o.items %}
+          <li>
+              {{ it.menu_item.name }} × {{ it.quantity }}
+              – ₹{{ "%.0f"|format(it.subtotal) }}
+          </li>
+          {% endfor %}
+      </ul>
+      <p><strong>Total: ₹{{ "%.0f"|format(o.total_amount) }}</strong></p>
+      <a href="{{ url_for('bill', order_id=o.id) }}" class="btn-secondary">View Bill</a>
+  </div>
+  {% endfor %}
+{% else %}
+  <p>You have no orders yet. Start from the <a href="{{ url_for('shop') }}">shop</a>.</p>
+{% endif %}
+{% endblock %}

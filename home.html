@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>CloudStitch – Your Smart Online Tailor</h1>
+        <p>Book stitching, alterations and custom outfits from home. We pick up, stitch to your measurements, and deliver to your door.</p>
+        <a href="{{ url_for('shop') }}" class="btn-primary">Start Your Order</a>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>How it works</h2>
+    <div class="steps">
+        <div class="step">
+            <h3>1. Choose service</h3>
+            <p>Select stitching or alteration services that match your outfit and occasion.</p>
+        </div>
+        <div class="step">
+            <h3>2. Share measurements</h3>
+            <p>Enter your sizes or save them in your profile for repeat-perfect fits.</p>
+        </div>
+        <div class="step">
+            <h3>3. Pickup & delivery</h3>
+            <p>We coordinate fabric pickup and doorstep delivery via our partners.</p>
+        </div>
+    </div>
+</section>
+
+<section class="highlight-services">
+    <h2>Popular CloudStitch services</h2>
+    <div class="cards">
+        {% for s in services %}
+        <div class="card">
+            <h3>{{ s.name }}</h3>
+            <p>{{ s.description }}</p>
+            <p><strong>₹{{ "%.0f"|format(s.base_price) }}</strong> · {{ s.estimated_days }} days</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="reviews-section">
+    <h2>What our customers say</h2>
+    {% if reviews %}
+        <div class="cards">
+            {% for r in reviews %}
+            <div class="card">
+                <p class="rating">Rating: {{ r.rating }}/5</p>
+                <p>{{ r.comment or "No comment provided." }}</p>
+                {% if r.customer %}
+                    <p class="meta">— {{ r.customer.full_name }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No reviews yet. Be the first to share your CloudStitch experience!</p>
+    {% endif %}
+</section>
+{% endblock %}

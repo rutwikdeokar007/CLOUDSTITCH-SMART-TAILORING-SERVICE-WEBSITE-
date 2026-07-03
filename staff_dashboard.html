@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Staff Dashboard</h1>
+
+<section>
+    <h2>Recent orders</h2>
+    {% if orders %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th><th>Customer</th><th>Status</th><th>Total</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for o in orders %}
+            <tr>
+                <td>{{ o.id }}</td>
+                <td>{{ o.customer.full_name }}</td>
+                <td>{{ o.status }}</td>
+                <td>₹{{ "%.0f"|format(o.total_amount) }}</td>
+                <td>
+                    <form method="post" action="{{ url_for('update_order_status', order_id=o.id) }}">
+                        <select name="status">
+                            {% for s in ['Pending','In Progress','Ready','Delivered'] %}
+                            <option value="{{ s }}" {% if o.status == s %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn-small">Update</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No orders found.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>Recent reviews</h2>
+    {% if reviews %}
+        <ul>
+        {% for r in reviews %}
+            <li>Rating {{ r.rating }}/5 – {{ r.comment }} {% if r.customer %} ({{ r.customer.full_name }}){% endif %}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No reviews yet.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>Distributors</h2>
+    {% if distributors %}
+        <ul>
+        {% for d in distributors %}
+            <li>{{ d.name }} – {{ d.supply_type }} ({{ d.city }})</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No distributors configured.</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>Delivery partners</h2>
+    {% if partners %}
+        <ul>
+        {% for p in partners %}
+            <li>{{ p.name }} – {{ p.service_area }} (Rating {{ p.rating or 'N/A' }})</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No partners configured.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>CloudStitch Services</h1>
+<p>Pick the services you need. Add quantities and place your order.</p>
+
+<form id="cart-form" action="{{ url_for('order') }}" method="post">
+    <div class="shop-grid">
+        {% for item in items %}
+        <div class="shop-card">
+            <h3>{{ item.name }}</h3>
+            <p class="category">{{ item.category }}</p>
+            <p>{{ item.description }}</p>
+            <p><strong>₹{{ "%.0f"|format(item.base_price) }}</strong></p>
+            <label>Qty:
+                <input type="number" min="0" value="0" data-item-id="{{ item.id }}" class="qty-input">
+            </label>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>Order details</h2>
+    <label>Delivery address
+        <textarea name="delivery_address" required></textarea>
+    </label>
+    <label>Branch (optional)
+        <select name="branch_id">
+            <option value="">Any</option>
+            {% for b in branches %}
+            <option value="{{ b.id }}">{{ b.name }} ({{ b.city }})</option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Special notes
+        <textarea name="notes"></textarea>
+    </label>
+
+    <button type="submit" class="btn-primary">Place Order</button>
+</form>
+{% endblock %}

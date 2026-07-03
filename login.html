@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Customer Login</h1>
+<form method="post" class="form">
+    <label>Email
+        <input type="email" name="email" required>
+    </label>
+    <label>Password
+        <input type="password" name="password" required>
+    </label>
+    <button type="submit" class="btn-primary">Login</button>
+</form>
+<p>New to CloudStitch? <a href="{{ url_for('register') }}">Create an account</a></p>
+{% endblock %}
